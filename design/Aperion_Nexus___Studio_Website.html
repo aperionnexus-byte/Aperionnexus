@@ -1,0 +1,1106 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aperion Nexus — Editorial Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b8d2a1a18dea979d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#0E0E10',
+        'paper': '#F4F2ED',
+        'graphite': '#6E6E6E',
+        'electric-cobalt': '#2F5BFF',
+        'on-electric-cobalt': '#FFFFFF',
+        'light-primary': '#2F5BFF',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F4F2ED',
+        'light-surface-container-low': '#F8F7F4',
+        'light-surface-container': '#EBE8E1',
+        'light-on-surface': '#0E0E10',
+        'light-on-surface-variant': '#5C5C5E',
+        'light-outline': '#6E6E6E',
+        'light-outline-variant': '#D9D6CE',
+        'dark-primary': '#2F5BFF',
+        'dark-on-primary': '#FFFFFF',
+        'dark-surface': '#0E0E10',
+        'dark-surface-container-low': '#141417',
+        'dark-surface-container': '#1B1B1D',
+        'dark-on-surface': '#F4F2ED',
+        'dark-on-surface-variant': '#ADAAAD',
+        'dark-outline': '#6E6E6E',
+        'dark-outline-variant': '#2D2D30',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-2px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'pill-roll': '280ms',
+        'scroll-reveal': '600ms',
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'pill-roll': '0ms',
+        'scroll-reveal': '0ms',
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'pill-roll': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'scroll-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      background-color: #0E0E10;
+      color: #F4F2ED;
+      overflow-x: hidden;
+    }
+
+    /* Subtle editorial grid background for paper sections */
+    .paper-grid {
+      background-image:
+        linear-gradient(to right, rgba(110, 110, 110, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(110, 110, 110, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Film grain overlay */
+    .film-grain {
+      background-image: radial-gradient(rgba(244, 242, 237, 0.06) 1px, transparent 0);
+      background-size: 3px 3px;
+    }
+
+    /* Equaliser bar animation */
+    @keyframes eqBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-active .eq-bar-1 { animation: eqBar 0.8s ease-in-out infinite; }
+    .eq-active .eq-bar-2 { animation: eqBar 0.6s ease-in-out 0.15s infinite; }
+    .eq-active .eq-bar-3 { animation: eqBar 0.9s ease-in-out 0.3s infinite; }
+
+    /* Floating collaborator drift */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(6px, -8px, 0); }
+    }
+    .collab-float-1 { animation: floatSlow 6s ease-in-out infinite; }
+    .collab-float-2 { animation: floatSlow 7.5s ease-in-out 1.2s infinite; }
+    .collab-float-3 { animation: floatSlow 8.2s ease-in-out 2.4s infinite; }
+
+    /* Clip-path reveal */
+    .clip-reveal {
+      clip-path: inset(0 0 0% 0);
+      transition: clip-path 0.9s var(--ease-expo);
+    }
+    .clip-reveal.is-pending {
+      clip-path: inset(0 0 100% 0);
+    }
+    .clip-reveal.is-visible {
+      clip-path: inset(0 0 0% 0);
+    }
+
+    /* Manifesto word reveal */
+    .manifesto-word {
+      color: #6E6E6E;
+      transition: color 0.35s var(--ease-expo);
+    }
+    .manifesto-word.is-lit {
+      color: #0E0E10;
+    }
+
+    /* Reduced motion overrides */
+    @media (prefers-reduced-motion: reduce) {
+      .eq-active .eq-bar-1,
+      .eq-active .eq-bar-2,
+      .eq-active .eq-bar-3,
+      .collab-float-1,
+      .collab-float-2,
+      .collab-float-3 {
+        animation: none !important;
+      }
+      .clip-reveal {
+        clip-path: none !important;
+        opacity: 1 !important;
+      }
+      .manifesto-word {
+        color: #0E0E10 !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-body antialiased selection:bg-electric-cobalt selection:text-on-electric-cobalt">
+
+  <!-- Fixed Technical Frame Hairlines (full page height) -->
+  <div class="pointer-events-none fixed inset-y-0 left-6 md:left-12 w-px bg-graphite/30 z-40" aria-hidden="true"></div>
+  <div class="pointer-events-none fixed inset-y-0 right-6 md:right-12 w-px bg-graphite/30 z-40" aria-hidden="true"></div>
+
+  <!-- Fixed Top Navigation -->
+  <header id="site-nav" class="fixed top-0 inset-x-0 z-50 px-8 md:px-16 py-6 flex items-center justify-between transition-colors duration-state-change ease-state-change text-paper">
+    <a href="#intro" class="font-display text-headline-md tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cobalt">
+      Aperion Nexus
+    </a>
+
+    <div class="flex items-center gap-gutter-sm">
+      <!-- Sound Toggle (Equaliser Bars) -->
+      <button id="sound-toggle" type="button" aria-label="Toggle ambient studio sound" aria-pressed="false" class="w-9 h-9 rounded-full border border-graphite/40 inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:border-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cobalt">
+        <span class="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+          <span class="eq-bar-1 w-0.5 h-3 bg-current origin-bottom transition-transform duration-state-change"></span>
+          <span class="eq-bar-2 w-0.5 h-3.5 bg-current origin-bottom transition-transform duration-state-change"></span>
+          <span class="eq-bar-3 w-0.5 h-2.5 bg-current origin-bottom transition-transform duration-state-change"></span>
+        </span>
+      </button>
+
+      <!-- Chat Bubble -> Jump to Contact -->
+      <a href="#contact" aria-label="Jump to contact section" class="w-9 h-9 rounded-full border border-graphite/40 inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:border-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cobalt">
+        <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M2.5 3.5h11v7.5H6l-3.5 2.5V3.5z" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+
+      <!-- 3x3 Dot Grid -> Full-screen Menu -->
+      <button id="menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="w-9 h-9 rounded-full border border-graphite/40 inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:border-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cobalt">
+        <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <circle cx="3" cy="3" r="1.2"></circle><circle cx="8" cy="3" r="1.2"></circle><circle cx="13" cy="3" r="1.2"></circle>
+          <circle cx="3" cy="8" r="1.2"></circle><circle cx="8" cy="8" r="1.2"></circle><circle cx="13" cy="8" r="1.2"></circle>
+          <circle cx="3" cy="13" r="1.2"></circle><circle cx="8" cy="13" r="1.2"></circle><circle cx="13" cy="13" r="1.2"></circle>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Navigation Overlay -->
+  <div id="menu-overlay" class="fixed inset-0 z-50 bg-ink text-paper hidden flex-col justify-between px-8 md:px-16 py-8" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="flex items-center justify-between">
+      <span class="font-display text-headline-md">Aperion Nexus</span>
+      <button id="menu-close" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded-full border border-dark-outline-variant inline-flex items-center justify-center hover:border-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cobalt">
+        <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+    <nav class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg max-w-4xl my-auto">
+      <a href="#intro" class="menu-link group flex items-baseline gap-gutter-md py-2 border-b border-dark-outline-variant hover:border-electric-cobalt">
+        <span class="font-label text-label-md text-dark-on-surface-variant">00</span>
+        <span class="font-headline text-headline-lg-mobile md:text-headline-lg group-hover:text-electric-cobalt transition-colors duration-state-change">Studio Film</span>
+      </a>
+      <a href="#manifesto" class="menu-link group flex items-baseline gap-gutter-md py-2 border-b border-dark-outline-variant hover:border-electric-cobalt">
+        <span class="font-label text-label-md text-dark-on-surface-variant">01</span>
+        <span class="font-headline text-headline-lg-mobile md:text-headline-lg group-hover:text-electric-cobalt transition-colors duration-state-change">Manifesto</span>
+      </a>
+      <a href="#how-it-works" class="menu-link group flex items-baseline gap-gutter-md py-2 border-b border-dark-outline-variant hover:border-electric-cobalt">
+        <span class="font-label text-label-md text-dark-on-surface-variant">02</span>
+        <span class="font-headline text-headline-lg-mobile md:text-headline-lg group-hover:text-electric-cobalt transition-colors duration-state-change">How It Works</span>
+      </a>
+      <a href="#system-zoom" class="menu-link group flex items-baseline gap-gutter-md py-2 border-b border-dark-outline-variant hover:border-electric-cobalt">
+        <span class="font-label text-label-md text-dark-on-surface-variant">03</span>
+        <span class="font-headline text-headline-lg-mobile md:text-headline-lg group-hover:text-electric-cobalt transition-colors duration-state-change">The System</span>
+      </a>
+      <a href="#work" class="menu-link group flex items-baseline gap-gutter-md py-2 border-b border-dark-outline-variant hover:border-electric-cobalt">
+        <span class="font-label text-label-md text-dark-on-surface-variant">04</span>
+        <span class="font-headline text-headline-lg-mobile md:text-headline-lg group-hover:text-electric-cobalt transition-colors duration-state-change">Selected Work</span>
+      </a>
+      <a href="#services" class="menu-link group flex items-baseline gap-gutter-md py-2 border-b border-dark-outline-variant hover:border-electric-cobalt">
+        <span class="font-label text-label-md text-dark-on-surface-variant">05</span>
+        <span class="font-headline text-headline-lg-mobile md:text-headline-lg group-hover:text-electric-cobalt transition-colors duration-state-change">Services</span>
+      </a>
+      <a href="#about" class="menu-link group flex items-baseline gap-gutter-md py-2 border-b border-dark-outline-variant hover:border-electric-cobalt">
+        <span class="font-label text-label-md text-dark-on-surface-variant">06</span>
+        <span class="font-headline text-headline-lg-mobile md:text-headline-lg group-hover:text-electric-cobalt transition-colors duration-state-change">About</span>
+      </a>
+      <a href="#contact" class="menu-link group flex items-baseline gap-gutter-md py-2 border-b border-dark-outline-variant hover:border-electric-cobalt">
+        <span class="font-label text-label-md text-dark-on-surface-variant">08</span>
+        <span class="font-headline text-headline-lg-mobile md:text-headline-lg group-hover:text-electric-cobalt transition-colors duration-state-change">Contact</span>
+      </a>
+    </nav>
+    <div class="flex items-center justify-between text-dark-on-surface-variant font-label text-label-md">
+      <span>[CONTACT EMAIL]</span>
+      <span>NEW YORK</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 00 INTRO + SINGLE-SHOT SCROLL FILM                                  -->
+    <!-- =================================================================== -->
+    <section id="intro" class="relative bg-ink text-paper" style="height: 260vh;">
+      <div class="sticky top-0 min-h-screen w-full overflow-hidden flex items-center justify-center bg-ink">
+
+        <!-- Single-Shot Studio Film Container (scrubbed by scroll) -->
+        <div id="film-camera" class="relative w-full aspect-video max-h-screen flex items-center justify-center will-change-transform" style="transform-origin: 50% 61.4%; transform: scale(7.5);">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbM2e1lQzHrwqgZKVLMlMiFfRxbs5mrE-K_-JQm0iin8fJR-xR7TjHtzfMSQV5o3UpZg7LSioZCUmYT8181R8pBaEc5qlX4t5EQ95dQvRKdPnDZRcoh02mB5FKI3ipULzQgxR-njywinXinTzmf4MraWpa0aDcL5uLw6KqvMzu6iNomLvv4pKwgTSECwOsii1J3onnsuBGSdVBDjDeJ8U-hLdNvmYhrur_O9IEAdH0MgUduKyymOO3aF1kS-y8h0LQUVs" alt="Minimalist studio desk with desktop monitor overlooking the Manhattan skyline at blue hour" class="w-full h-full object-cover select-none" data-stitch-original-src="3bb5a6fe522015d6===../../images/studio_manhattan_endframe.jpg">
+
+          <!-- Live HTML Hero Overlay mapped onto the monitor screen -->
+          <div id="monitor-overlay" class="absolute flex flex-col justify-between p-1.5 sm:p-2.5 bg-ink text-paper overflow-hidden" style="left: 43.35%; top: 55.3%; width: 13.3%; height: 12.1%; opacity: 0;">
+            <div class="flex items-center justify-between border-b border-dark-outline-variant pb-1">
+              <span class="font-display text-body-sm leading-none text-paper">Aperion Nexus</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-electric-cobalt"></span>
+            </div>
+            <div class="my-auto">
+              <p class="font-headline text-body-sm leading-tight text-paper text-balance">[ONE-LINE HERO FROM aperionnexus.com]</p>
+            </div>
+            <div class="flex items-center justify-between rounded-full border border-dark-outline-variant bg-dark-surface-container px-2 py-0.5">
+              <span class="font-label text-label-sm text-dark-on-surface-variant truncate">[PRIMARY OFFERING]</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-electric-cobalt shrink-0"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Film Grain & Soft Vignette -->
+        <div class="pointer-events-none absolute inset-0 film-grain opacity-60" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at center, transparent 48%, rgba(14,14,16,0.65) 100%);" aria-hidden="true"></div>
+
+        <!-- Intro Wordmark (scales up & flies past camera on first scroll) -->
+        <div id="intro-wordmark" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center will-change-transform">
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-paper tracking-tight">
+            Aperion Nexus
+          </h1>
+          <p class="mt-gutter-md font-label text-label-md text-dark-on-surface-variant uppercase tracking-widest">
+            Scroll to enter
+          </p>
+        </div>
+
+        <!-- Pinned Primary Pill CTA near bottom of viewport -->
+        <div class="absolute bottom-10 inset-x-0 flex justify-center z-20 px-6">
+          <a href="#work" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="group inline-flex items-center gap-gutter-sm rounded-full bg-ink text-paper pl-1.5 pr-4 py-1.5 border border-dark-outline-variant transition-transform duration-pill-roll ease-pill-roll hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cobalt">
+            <span class="w-7 h-7 rounded-full bg-electric-cobalt text-on-electric-cobalt inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span class="relative overflow-hidden h-5 inline-flex flex-col">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg lowercase leading-5 transition-transform duration-pill-roll ease-pill-roll group-hover:-translate-y-full">see our work</span>
+              <span aria-hidden="true" class="font-body text-label-lg lowercase leading-5 transition-transform duration-pill-roll ease-pill-roll group-hover:-translate-y-full">see our work</span>
+            </span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAPER EDITORIAL BODY                                                -->
+    <!-- =================================================================== -->
+    <div id="paper-world" class="bg-light-surface text-light-on-surface paper-grid relative">
+
+      <!-- 01 MANIFESTO -->
+      <section id="manifesto" class="relative px-10 md:px-24 py-section border-t border-light-outline-variant">
+        <!-- Crosshair marks -->
+        <span class="pointer-events-none absolute top-2 left-5 md:left-11 font-label text-label-md text-light-on-surface" aria-hidden="true">+</span>
+        <span class="pointer-events-none absolute top-2 right-5 md:right-11 font-label text-label-md text-light-on-surface" aria-hidden="true">+</span>
+
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-center gap-gutter-sm mb-gutter-xl">
+            <span class="font-label text-label-md text-light-on-surface-variant">01</span>
+            <span class="w-8 h-px bg-light-outline-variant" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-light-on-surface-variant uppercase">Manifesto</span>
+          </div>
+
+          <div id="manifesto-lines" class="flex flex-col gap-gutter-xl">
+            <p class="manifesto-paragraph font-headline text-headline-lg-mobile md:text-headline-lg text-balance">
+              [WHAT WE BELIEVE — STATEMENT 1 FROM aperionnexus.com]
+            </p>
+            <p class="manifesto-paragraph font-headline text-headline-lg-mobile md:text-headline-lg text-balance">
+              [HOW WE WORK — STATEMENT 2 FROM aperionnexus.com]
+            </p>
+            <p class="manifesto-paragraph font-headline text-headline-lg-mobile md:text-headline-lg text-balance">
+              [WHAT YOU GET — STATEMENT 3 FROM aperionnexus.com]
+            </p>
+            <p class="manifesto-paragraph font-headline text-headline-lg-mobile md:text-headline-lg text-balance">
+              [STUDIO PRINCIPLE — STATEMENT 4 FROM aperionnexus.com]
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 FIG. 1: HOW IT WORKS -->
+      <section id="how-it-works" class="relative px-10 md:px-24 py-section border-t border-light-outline-variant overflow-hidden">
+        <span class="pointer-events-none absolute -top-2.5 left-5 md:left-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+        <span class="pointer-events-none absolute -top-2.5 right-5 md:right-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+
+        <div class="max-w-6xl mx-auto">
+          <div class="flex items-center justify-between mb-gutter-xl">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant">02</span>
+              <span class="w-8 h-px bg-light-outline-variant" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-surface-variant uppercase">Architecture</span>
+            </div>
+            <span class="font-label text-label-md text-light-on-surface-variant">FIG. 01</span>
+          </div>
+
+          <!-- Diagram Grid: Left Inputs -> Center App Window -> Right Outcomes -->
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl py-8">
+
+            <!-- SVG Hairline Connectors (Desktop) -->
+            <svg id="fig1-wires" class="hidden lg:block pointer-events-none absolute inset-0 w-full h-full z-0" viewBox="0 0 1200 520" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <!-- Left wires (8) -->
+              <path class="wire-left" d="M 250 40 C 330 40, 340 200, 410 200" stroke="#6E6E6E" stroke-opacity="0.45" stroke-width="1"></path>
+              <path class="wire-left" d="M 250 100 C 330 100, 340 215, 410 215" stroke="#6E6E6E" stroke-opacity="0.45" stroke-width="1"></path>
+              <path class="wire-left" d="M 250 160 C 330 160, 340 230, 410 230" stroke="#6E6E6E" stroke-opacity="0.45" stroke-width="1"></path>
+              <path class="wire-left" d="M 250 220 C 330 220, 340 245, 410 245" stroke="#6E6E6E" stroke-opacity="0.45" stroke-width="1"></path>
+              <path class="wire-left" d="M 250 280 C 330 280, 340 265, 410 265" stroke="#6E6E6E" stroke-opacity="0.45" stroke-width="1"></path>
+              <path class="wire-left" d="M 250 340 C 330 340, 340 280, 410 280" stroke="#6E6E6E" stroke-opacity="0.45" stroke-width="1"></path>
+              <path class="wire-left" d="M 250 400 C 330 400, 340 295, 410 295" stroke="#6E6E6E" stroke-opacity="0.45" stroke-width="1"></path>
+              <path class="wire-left" d="M 250 460 C 330 460, 340 310, 410 310" stroke="#6E6E6E" stroke-opacity="0.45" stroke-width="1"></path>
+              <!-- Right wires (8) -->
+              <path class="wire-right" d="M 790 200 C 860 200, 870 40, 950 40" stroke="#2F5BFF" stroke-opacity="0.55" stroke-width="1"></path>
+              <path class="wire-right" d="M 790 215 C 860 215, 870 100, 950 100" stroke="#2F5BFF" stroke-opacity="0.55" stroke-width="1"></path>
+              <path class="wire-right" d="M 790 230 C 860 230, 870 160, 950 160" stroke="#2F5BFF" stroke-opacity="0.55" stroke-width="1"></path>
+              <path class="wire-right" d="M 790 245 C 860 245, 870 220, 950 220" stroke="#2F5BFF" stroke-opacity="0.55" stroke-width="1"></path>
+              <path class="wire-right" d="M 790 265 C 860 265, 870 280, 950 280" stroke="#2F5BFF" stroke-opacity="0.55" stroke-width="1"></path>
+              <path class="wire-right" d="M 790 280 C 860 280, 870 340, 950 340" stroke="#2F5BFF" stroke-opacity="0.55" stroke-width="1"></path>
+              <path class="wire-right" d="M 790 295 C 860 295, 870 400, 950 400" stroke="#2F5BFF" stroke-opacity="0.55" stroke-width="1"></path>
+              <path class="wire-right" d="M 790 310 C 860 310, 870 460, 950 460" stroke="#2F5BFF" stroke-opacity="0.55" stroke-width="1"></path>
+            </svg>
+
+            <!-- Left Column: Client Inputs -->
+            <div class="lg:col-span-3 flex flex-wrap lg:flex-col gap-gutter-sm z-10">
+              <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[CLIENT INPUT 1]</span>
+              <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[CLIENT INPUT 2]</span>
+              <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[CLIENT INPUT 3]</span>
+              <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[CLIENT INPUT 4]</span>
+              <span class="hidden lg:inline-flex rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[CLIENT INPUT 5]</span>
+              <span class="hidden lg:inline-flex rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[CLIENT INPUT 6]</span>
+              <span class="hidden lg:inline-flex rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[CLIENT INPUT 7]</span>
+              <span class="hidden lg:inline-flex rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[CLIENT INPUT 8]</span>
+            </div>
+
+            <!-- Center App Window Card -->
+            <div class="lg:col-span-6 relative z-10">
+              <!-- Floating Collaborator Cursor Tags -->
+              <div class="collab-float-1 hidden sm:inline-flex items-center gap-1.5 rounded-full bg-electric-cobalt text-on-electric-cobalt px-2.5 py-1 font-label text-label-md shadow-sm absolute -top-4 -left-3 z-20">
+                <span class="w-1.5 h-1.5 rounded-full bg-paper"></span>
+                <span>AI agent</span>
+              </div>
+              <div class="collab-float-2 hidden sm:inline-flex items-center gap-1.5 rounded-full bg-ink text-paper px-2.5 py-1 font-label text-label-md shadow-sm absolute -top-3 right-4 z-20">
+                <span class="w-1.5 h-1.5 rounded-full bg-electric-cobalt"></span>
+                <span>Your team</span>
+              </div>
+              <div class="collab-float-3 hidden sm:inline-flex items-center gap-1.5 rounded-full bg-graphite text-paper px-2.5 py-1 font-label text-label-md shadow-sm absolute -bottom-4 right-6 z-20">
+                <span class="w-1.5 h-1.5 rounded-full bg-paper"></span>
+                <span>Aperion Nexus</span>
+              </div>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+                  <div class="flex items-center gap-1.5" aria-hidden="true">
+                    <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">aperion-nexus / system</span>
+                </header>
+
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mb-1">[SYSTEM TITLE]</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Core building blocks connecting inputs to outcomes.</p>
+                </div>
+
+                <ul class="divide-y divide-light-outline-variant border border-light-outline-variant rounded bg-light-surface">
+                  <li class="px-gutter-md py-gutter-sm flex items-center justify-between">
+                    <span class="font-label text-label-md text-light-on-surface">01_ [BUILDING BLOCK 1]</span>
+                    <span class="font-label text-label-md text-electric-cobalt">active</span>
+                  </li>
+                  <li class="px-gutter-md py-gutter-sm flex items-center justify-between">
+                    <span class="font-label text-label-md text-light-on-surface">02_ [BUILDING BLOCK 2]</span>
+                    <span class="font-label text-label-md text-light-on-surface-variant">ready</span>
+                  </li>
+                  <li class="px-gutter-md py-gutter-sm flex items-center justify-between">
+                    <span class="font-label text-label-md text-light-on-surface">03_ [BUILDING BLOCK 3]</span>
+                    <span class="font-label text-label-md text-light-on-surface-variant">ready</span>
+                  </li>
+                  <li class="px-gutter-md py-gutter-sm flex items-center justify-between">
+                    <span class="font-label text-label-md text-light-on-surface">04_ [BUILDING BLOCK 4]</span>
+                    <span class="font-label text-label-md text-light-on-surface-variant">ready</span>
+                  </li>
+                  <li class="px-gutter-md py-gutter-sm flex items-center justify-between">
+                    <span class="font-label text-label-md text-light-on-surface">05_ [BUILDING BLOCK 5]</span>
+                    <span class="font-label text-label-md text-light-on-surface-variant">ready</span>
+                  </li>
+                  <li class="px-gutter-md py-gutter-sm flex items-center justify-between">
+                    <span class="font-label text-label-md text-light-on-surface">06_ [BUILDING BLOCK 6]</span>
+                    <span class="font-label text-label-md text-light-on-surface-variant">ready</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+
+            <!-- Right Column: Outcomes -->
+            <div class="lg:col-span-3 flex flex-wrap lg:flex-col lg:items-end gap-gutter-sm z-10">
+              <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[OUTCOME 1]</span>
+              <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[OUTCOME 2]</span>
+              <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[OUTCOME 3]</span>
+              <span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[OUTCOME 4]</span>
+              <span class="hidden lg:inline-flex rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[OUTCOME 5]</span>
+              <span class="hidden lg:inline-flex rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[OUTCOME 6]</span>
+              <span class="hidden lg:inline-flex rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[OUTCOME 7]</span>
+              <span class="hidden lg:inline-flex rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-md text-light-on-surface w-fit">[OUTCOME 8]</span>
+            </div>
+          </div>
+
+          <p class="mt-gutter-lg text-center font-label text-label-md text-light-on-surface-variant">
+            Fig. 1 — [ONE SENTENCE EXPLAINING HOW APERION NEXUS WORKS].
+          </p>
+        </div>
+      </section>
+
+      <!-- 03 ZOOM INTO THE SYSTEM -->
+      <section id="system-zoom" class="relative px-10 md:px-24 py-section border-t border-light-outline-variant">
+        <span class="pointer-events-none absolute -top-2.5 left-5 md:left-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+        <span class="pointer-events-none absolute -top-2.5 right-5 md:right-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+
+        <div class="max-w-6xl mx-auto">
+          <div class="flex items-center gap-gutter-sm mb-gutter-xl">
+            <span class="font-label text-label-md text-light-on-surface-variant">03</span>
+            <span class="w-8 h-px bg-light-outline-variant" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-light-on-surface-variant uppercase">Inside the Process</span>
+          </div>
+
+          <div id="zoom-workspace" class="relative rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden shadow-sm">
+            <!-- Top Bar -->
+            <div class="px-gutter-lg py-gutter-sm border-b border-light-outline-variant bg-light-surface flex items-center justify-between">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-electric-cobalt"></span>
+                <span class="font-label text-label-md text-light-on-surface">aperion-nexus / workflow-studio</span>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface-variant">LIVE COLLABORATION</span>
+            </div>
+
+            <!-- 3-Pane Product UI -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[420px]">
+              <!-- Left Sidebar -->
+              <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs bg-light-surface">
+                <span class="font-label text-label-md text-light-on-surface-variant uppercase mb-gutter-xs">Stages</span>
+                <button type="button" class="text-left px-gutter-sm py-gutter-xs rounded bg-light-surface-container font-body text-body-md text-light-on-surface font-medium flex items-center justify-between">
+                  <span>01 [PROCESS STAGE 1]</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-electric-cobalt"></span>
+                </button>
+                <button type="button" class="text-left px-gutter-sm py-gutter-xs rounded font-body text-body-md text-light-on-surface-variant hover:bg-light-surface-container/60">
+                  <span>02 [PROCESS STAGE 2]</span>
+                </button>
+                <button type="button" class="text-left px-gutter-sm py-gutter-xs rounded font-body text-body-md text-light-on-surface-variant hover:bg-light-surface-container/60">
+                  <span>03 [PROCESS STAGE 3]</span>
+                </button>
+                <button type="button" class="text-left px-gutter-sm py-gutter-xs rounded font-body text-body-md text-light-on-surface-variant hover:bg-light-surface-container/60">
+                  <span>04 [PROCESS STAGE 4]</span>
+                </button>
+              </aside>
+
+              <!-- Main Panel -->
+              <div class="lg:col-span-5 p-gutter-lg border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col gap-gutter-md relative">
+                <div class="collab-float-1 inline-flex items-center gap-1.5 rounded-full bg-electric-cobalt text-on-electric-cobalt px-2.5 py-0.5 font-label text-label-md w-fit">
+                  <span>AI agent</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-light-on-surface">[PROCESS STAGE 1 HEADING]</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  [PROCESS STAGE 1 DESCRIPTION — HOW YOUR TEAM AND APERION NEXUS WORK TOGETHER.]
+                </p>
+                <div class="flex flex-col gap-gutter-sm mt-gutter-xs">
+                  <div class="p-gutter-sm rounded border border-electric-cobalt/50 bg-light-surface flex items-center justify-between">
+                    <span class="font-body text-body-sm text-light-on-surface">[WORKFLOW STEP 1.1]</span>
+                    <span class="font-label text-label-md text-electric-cobalt">edited</span>
+                  </div>
+                  <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface flex items-center justify-between">
+                    <span class="font-body text-body-sm text-light-on-surface">[WORKFLOW STEP 1.2]</span>
+                    <span class="font-label text-label-md text-light-on-surface-variant">queued</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Preview Panel -->
+              <div class="lg:col-span-4 p-gutter-lg bg-light-surface flex flex-col justify-between gap-gutter-md relative">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-light-on-surface-variant uppercase">Preview</span>
+                  <div class="collab-float-2 inline-flex items-center gap-1.5 rounded-full bg-ink text-paper px-2.5 py-0.5 font-label text-label-md">
+                    <span>Your team</span>
+                  </div>
+                </div>
+                <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-md text-light-on-surface-variant">DELIVERABLE</span>
+                  <p class="font-title text-title-md text-light-on-surface">[DELIVERABLE PREVIEW TITLE]</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">[DELIVERABLE PREVIEW SUMMARY]</p>
+                </div>
+                <!-- Bottom Toast -->
+                <div class="rounded-full bg-ink text-paper px-gutter-md py-gutter-xs flex items-center gap-gutter-sm w-fit">
+                  <span class="w-2 h-2 rounded-full bg-electric-cobalt shrink-0"></span>
+                  <span class="font-label text-label-md">AI agent updated [WORKFLOW STEP 1.1]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 SELECTED WORK -->
+      <section id="work" class="relative px-10 md:px-24 py-section border-t border-light-outline-variant">
+        <span class="pointer-events-none absolute -top-2.5 left-5 md:left-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+        <span class="pointer-events-none absolute -top-2.5 right-5 md:right-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+
+        <div class="max-w-6xl mx-auto">
+          <div class="flex items-baseline justify-between mb-gutter-xl">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant">04</span>
+              <span class="w-8 h-px bg-light-outline-variant" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-surface-variant uppercase">Selected Work</span>
+            </div>
+            <span class="font-label text-label-md text-light-on-surface-variant">CASE STUDIES</span>
+          </div>
+
+          <div class="flex md:grid md:grid-cols-3 gap-gutter-lg overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-12">
+            <!-- Card 1 -->
+            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="work-card group min-w-[280px] snap-start rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden transition-transform duration-scroll-reveal ease-scroll-reveal hover:-translate-y-2">
+              <div class="aspect-[4/3] bg-ink text-paper flex flex-col items-center justify-center p-gutter-lg relative">
+                <span class="font-label text-label-md text-dark-on-surface-variant tracking-widest">COMING SOON</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-state-change absolute bottom-4 right-4 rounded-full bg-electric-cobalt text-on-electric-cobalt px-3 py-1 font-label text-label-md">View</span>
+              </div>
+              <header class="p-gutter-md flex items-baseline justify-between gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">[PROJECT 1]</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">[INDUSTRY 1]</p>
+              </header>
+            </a>
+
+            <!-- Card 2 (Staggered) -->
+            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="work-card group min-w-[280px] snap-start md:translate-y-8 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden transition-transform duration-scroll-reveal ease-scroll-reveal hover:-translate-y-2 md:hover:translate-y-6">
+              <div class="aspect-[4/3] bg-ink text-paper flex flex-col items-center justify-center p-gutter-lg relative">
+                <span class="font-label text-label-md text-dark-on-surface-variant tracking-widest">COMING SOON</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-state-change absolute bottom-4 right-4 rounded-full bg-electric-cobalt text-on-electric-cobalt px-3 py-1 font-label text-label-md">View</span>
+              </div>
+              <header class="p-gutter-md flex items-baseline justify-between gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">[PROJECT 2]</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">[INDUSTRY 2]</p>
+              </header>
+            </a>
+
+            <!-- Card 3 (Staggered) -->
+            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="work-card group min-w-[280px] snap-start md:translate-y-4 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden transition-transform duration-scroll-reveal ease-scroll-reveal hover:-translate-y-2 md:hover:translate-y-2">
+              <div class="aspect-[4/3] bg-ink text-paper flex flex-col items-center justify-center p-gutter-lg relative">
+                <span class="font-label text-label-md text-dark-on-surface-variant tracking-widest">COMING SOON</span>
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-state-change absolute bottom-4 right-4 rounded-full bg-electric-cobalt text-on-electric-cobalt px-3 py-1 font-label text-label-md">View</span>
+              </div>
+              <header class="p-gutter-md flex items-baseline justify-between gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">[PROJECT 3]</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">[INDUSTRY 3]</p>
+              </header>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 SERVICES -->
+      <section id="services" class="relative px-10 md:px-24 py-section border-t border-light-outline-variant">
+        <span class="pointer-events-none absolute -top-2.5 left-5 md:left-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+        <span class="pointer-events-none absolute -top-2.5 right-5 md:right-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+
+        <div class="max-w-6xl mx-auto">
+          <div class="flex items-center gap-gutter-sm mb-gutter-md">
+            <span class="font-label text-label-md text-light-on-surface-variant">05</span>
+            <span class="w-8 h-px bg-light-outline-variant" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-light-on-surface-variant uppercase">Services</span>
+          </div>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface mb-gutter-xl text-balance">
+            We work with you in three ways
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Service 01 -->
+            <article class="h-full rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div>
+                <span class="font-label text-label-md text-electric-cobalt block mb-gutter-md">01</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface mb-gutter-sm">[SERVICE 1]</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-md">[SERVICE 1 SUMMARY]</p>
+              </div>
+              <ul class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface">
+                <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-electric-cobalt"></span>[SERVICE 1 ITEM A]</li>
+                <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-electric-cobalt"></span>[SERVICE 1 ITEM B]</li>
+                <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-electric-cobalt"></span>[SERVICE 1 ITEM C]</li>
+              </ul>
+            </article>
+
+            <!-- Service 02 -->
+            <article class="h-full rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div>
+                <span class="font-label text-label-md text-electric-cobalt block mb-gutter-md">02</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface mb-gutter-sm">[SERVICE 2]</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-md">[SERVICE 2 SUMMARY]</p>
+              </div>
+              <ul class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface">
+                <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-electric-cobalt"></span>[SERVICE 2 ITEM A]</li>
+                <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-electric-cobalt"></span>[SERVICE 2 ITEM B]</li>
+                <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-electric-cobalt"></span>[SERVICE 2 ITEM C]</li>
+              </ul>
+            </article>
+
+            <!-- Service 03 -->
+            <article class="h-full rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div>
+                <span class="font-label text-label-md text-electric-cobalt block mb-gutter-md">03</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface mb-gutter-sm">[SERVICE 3]</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-md">[SERVICE 3 SUMMARY]</p>
+              </div>
+              <ul class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface">
+                <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-electric-cobalt"></span>[SERVICE 3 ITEM A]</li>
+                <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-electric-cobalt"></span>[SERVICE 3 ITEM B]</li>
+                <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-electric-cobalt"></span>[SERVICE 3 ITEM C]</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 ABOUT -->
+      <section id="about" class="relative px-10 md:px-24 py-section border-t border-light-outline-variant">
+        <span class="pointer-events-none absolute -top-2.5 left-5 md:left-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+        <span class="pointer-events-none absolute -top-2.5 right-5 md:right-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+          <div class="md:col-span-5">
+            <div class="clip-reveal aspect-[4/5] rounded bg-light-surface-container border border-light-outline-variant flex items-center justify-center p-gutter-lg">
+              <span class="font-label text-label-md text-light-on-surface-variant text-center">[FOUNDER / TEAM PHOTO]</span>
+            </div>
+          </div>
+          <div class="md:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant">06</span>
+              <span class="w-8 h-px bg-light-outline-variant" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-surface-variant uppercase">About</span>
+            </div>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              [ABOUT ONE-LINER FROM aperionnexus.com]
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              [FOUNDER / TEAM BIO — 2 LINES FROM aperionnexus.com]
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 FAQ (CHAT-STYLE) -->
+      <section id="faq" class="relative px-10 md:px-24 py-section border-t border-light-outline-variant">
+        <span class="pointer-events-none absolute -top-2.5 left-5 md:left-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+        <span class="pointer-events-none absolute -top-2.5 right-5 md:right-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-center gap-gutter-sm mb-gutter-md">
+            <span class="font-label text-label-md text-light-on-surface-variant">07</span>
+            <span class="w-8 h-px bg-light-outline-variant" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-light-on-surface-variant uppercase">FAQ</span>
+          </div>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface mb-gutter-xl">
+            Ask us anything.
+          </h2>
+
+          <div id="faq-chat" class="flex flex-col gap-gutter-lg">
+            <!-- Q&A 1 -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="self-end max-w-md rounded-lg bg-ink text-paper px-gutter-md py-gutter-sm font-body text-body-md">
+                [FAQ QUESTION 1]
+              </div>
+              <div class="faq-answer self-start max-w-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface" data-answer="[FAQ ANSWER 1]">
+                [FAQ ANSWER 1]
+              </div>
+            </div>
+
+            <!-- Q&A 2 -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="self-end max-w-md rounded-lg bg-ink text-paper px-gutter-md py-gutter-sm font-body text-body-md">
+                [FAQ QUESTION 2]
+              </div>
+              <div class="faq-answer self-start max-w-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface" data-answer="[FAQ ANSWER 2]">
+                [FAQ ANSWER 2]
+              </div>
+            </div>
+
+            <!-- Q&A 3 -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="self-end max-w-md rounded-lg bg-ink text-paper px-gutter-md py-gutter-sm font-body text-body-md">
+                [FAQ QUESTION 3]
+              </div>
+              <div class="faq-answer self-start max-w-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface" data-answer="[FAQ ANSWER 3]">
+                [FAQ ANSWER 3]
+              </div>
+            </div>
+
+            <!-- Q&A 4 -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="self-end max-w-md rounded-lg bg-ink text-paper px-gutter-md py-gutter-sm font-body text-body-md">
+                [FAQ QUESTION 4]
+              </div>
+              <div class="faq-answer self-start max-w-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface" data-answer="[FAQ ANSWER 4]">
+                [FAQ ANSWER 4]
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 CONTACT -->
+      <section id="contact" class="relative px-10 md:px-24 py-section border-t border-light-outline-variant">
+        <span class="pointer-events-none absolute -top-2.5 left-5 md:left-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+        <span class="pointer-events-none absolute -top-2.5 right-5 md:right-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+          <div class="md:col-span-5 flex flex-col justify-between gap-gutter-lg">
+            <div>
+              <div class="flex items-center gap-gutter-sm mb-gutter-md">
+                <span class="font-label text-label-md text-light-on-surface-variant">08</span>
+                <span class="w-8 h-px bg-light-outline-variant" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-light-on-surface-variant uppercase">Contact</span>
+              </div>
+              <h2 class="font-display text-display-xl-mobile md:text-display-lg text-light-on-surface mb-gutter-md">
+                Let&#39;s talk
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Direct inquiries: <span class="text-light-on-surface font-medium">[CONTACT EMAIL]</span>
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs font-label text-label-md text-light-on-surface-variant">
+              <span>[SOCIAL LINK 1]</span>
+              <span>[SOCIAL LINK 2]</span>
+            </div>
+          </div>
+
+          <form id="contact-form" class="md:col-span-7 flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Name</span>
+              <input type="text" required placeholder="Your name" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-electric-cobalt focus:ring-0">
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase">Email</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-3 text-light-on-surface-variant">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <rect x="2" y="3.5" width="12" height="9" rx="1.5"></rect>
+                    <path d="M2.5 4.5L8 8.5l5.5-4"></path>
+                  </svg>
+                </span>
+                <input type="email" required placeholder="you@company.com" inputmode="email" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-electric-cobalt focus:ring-0">
+              </div>
+            </label>
+
+            <label class="w-full flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant uppercase">Message</span>
+              <textarea rows="4" required placeholder="Tell us what you are building..." class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-electric-cobalt focus:ring-0"></textarea>
+            </label>
+
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="group inline-flex items-center gap-gutter-sm rounded-full bg-ink text-paper pl-1.5 pr-4 py-1.5 border border-dark-outline-variant transition-transform duration-pill-roll ease-pill-roll hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cobalt">
+                <span class="w-7 h-7 rounded-full bg-electric-cobalt text-on-electric-cobalt inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </span>
+                <span class="relative overflow-hidden h-5 inline-flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg lowercase leading-5 transition-transform duration-pill-roll ease-pill-roll group-hover:-translate-y-full">send message</span>
+                  <span aria-hidden="true" class="font-body text-label-lg lowercase leading-5 transition-transform duration-pill-roll ease-pill-roll group-hover:-translate-y-full">send message</span>
+                </span>
+              </button>
+              <span id="contact-status" class="font-label text-label-md text-electric-cobalt hidden">Message received.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- FOOTER WITH 3-LAYER NEW YORK SKYLINE SILHOUETTE -->
+      <footer class="relative border-t border-light-outline-variant pt-16 overflow-hidden">
+        <span class="pointer-events-none absolute -top-2.5 left-5 md:left-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+        <span class="pointer-events-none absolute -top-2.5 right-5 md:right-11 font-label text-label-md text-light-on-surface-variant" aria-hidden="true">+</span>
+
+        <div class="px-10 md:px-24 max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md pb-12">
+          <span class="font-display text-headline-md text-light-on-surface">Aperion Nexus</span>
+          <nav class="flex flex-wrap gap-gutter-lg font-body text-body-sm text-light-on-surface-variant">
+            <a href="#manifesto" class="hover:text-light-on-surface">Manifesto</a>
+            <a href="#how-it-works" class="hover:text-light-on-surface">System</a>
+            <a href="#work" class="hover:text-light-on-surface">Work</a>
+            <a href="#services" class="hover:text-light-on-surface">Services</a>
+            <a href="#contact" class="hover:text-light-on-surface">Contact</a>
+          </nav>
+          <span class="font-label text-label-md text-light-on-surface-variant">© 2026 Aperion Nexus</span>
+        </div>
+
+        <!-- 3-Layer Flat-Colour New York Skyline Silhouette -->
+        <div class="relative w-full h-36 sm:h-48 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+          <svg id="skyline-layer-1" class="absolute inset-x-0 bottom-0 w-full h-full will-change-transform" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none">
+            <path d="M0 200V150H60V120H110V155H160V95H200V140H260V105H305V145H360V70H395V45H402V70H425V135H490V110H540V150H610V80H650V130H710V30H720V10H724V30H740V125H810V95H865V140H930V75H980V135H1050V100H1105V145H1170V65H1210V120H1280V90H1340V145H1440V200H0Z" fill="#D9D6CE"></path>
+          </svg>
+          <svg id="skyline-layer-2" class="absolute inset-x-0 bottom-0 w-full h-full will-change-transform" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none">
+            <path d="M0 200V168H90V135H145V170H220V118H275V160H340V125H385V165H460V95H510V155H580V110H640V162H705V88H755V155H840V115H895V165H970V102H1030V155H1120V122H1180V168H1260V110H1320V162H1390V130H1440V200H0Z" fill="#6E6E6E"></path>
+          </svg>
+          <svg id="skyline-layer-3" class="absolute inset-x-0 bottom-0 w-full h-full will-change-transform" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none">
+            <path d="M0 200V182H120V160H185V185H290V148H350V180H440V155H505V185H600V145H660V182H770V138H830V180H920V152H990V185H1090V158H1160V182H1250V145H1310V184H1440V200H0Z" fill="#0E0E10"></path>
+          </svg>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Fixed Nav Color Inversion when entering Paper World
+      const siteNav = document.getElementById('site-nav');
+      const paperWorld = document.getElementById('paper-world');
+
+      function updateNavContrast() {
+        if (!paperWorld) return;
+        const rect = paperWorld.getBoundingClientRect();
+        if (rect.top <= 48) {
+          siteNav.classList.remove('text-paper');
+          siteNav.classList.add('text-ink', 'bg-light-surface/90');
+        } else {
+          siteNav.classList.add('text-paper');
+          siteNav.classList.remove('text-ink', 'bg-light-surface/90');
+        }
+      }
+
+      // 2. Single-Shot Scroll Film & Intro Wordmark Fly-Out
+      const introSection = document.getElementById('intro');
+      const filmCamera = document.getElementById('film-camera');
+      const introWordmark = document.getElementById('intro-wordmark');
+      const monitorOverlay = document.getElementById('monitor-overlay');
+
+      function expoOut(t) {
+        return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+      }
+
+      function updateFilmScrub() {
+        if (!introSection || !filmCamera) return;
+        if (reducedMotion) {
+          filmCamera.style.transform = 'scale(1)';
+          introWordmark.style.opacity = '0';
+          monitorOverlay.style.opacity = '1';
+          return;
+        }
+
+        const rect = introSection.getBoundingClientRect();
+        const scrollable = Math.max(1, introSection.offsetHeight - window.innerHeight);
+        const rawProgress = Math.min(1, Math.max(0, -rect.top / scrollable));
+
+        // Phase A (0 -> 0.28): Wordmark scales up and flies past camera
+        const wordmarkP = Math.min(1, rawProgress / 0.28);
+        const wordmarkScale = 1 + Math.pow(wordmarkP, 2) * 2.6;
+        const wordmarkOpacity = Math.max(0, 1 - wordmarkP * 1.25);
+        const wordmarkBlur = wordmarkP * 8;
+        introWordmark.style.transform = 'scale(' + wordmarkScale.toFixed(3) + ')';
+        introWordmark.style.opacity = wordmarkOpacity.toFixed(3);
+        introWordmark.style.filter = 'blur(' + wordmarkBlur.toFixed(1) + 'px)';
+
+        // Phase B (0.06 -> 0.82): Camera dollies back from deep-ink screen (9.2x) to wide end frame (1.0x)
+        const camP = Math.min(1, Math.max(0, (rawProgress - 0.06) / 0.76));
+        const easedCam = expoOut(camP);
+        const camScale = 9.2 - easedCam * 8.2;
+        filmCamera.style.transform = 'scale(' + camScale.toFixed(4) + ')';
+
+        // Phase C: Live HTML Hero on monitor fades in as bezel appears
+        const overlayP = Math.min(1, Math.max(0, (rawProgress - 0.18) / 0.25));
+        monitorOverlay.style.opacity = overlayP.toFixed(3);
+      }
+
+      // 3. Manifesto Word-by-Word Reveal
+      const manifestoParagraphs = document.querySelectorAll('.manifesto-paragraph');
+      manifestoParagraphs.forEach(function (p) {
+        const words = p.textContent.trim().split(/\s+/);
+        p.textContent = '';
+        words.forEach(function (w, idx) {
+          const span = document.createElement('span');
+          span.className = 'manifesto-word';
+          span.textContent = w + (idx < words.length - 1 ? ' ' : '');
+          p.appendChild(span);
+        });
+      });
+
+      const allManifestoWords = Array.from(document.querySelectorAll('.manifesto-word'));
+      const manifestoSection = document.getElementById('manifesto');
+
+      function updateManifesto() {
+        if (!manifestoSection || reducedMotion) return;
+        const rect = manifestoSection.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const p = Math.min(1, Math.max(0, (vh * 0.78 - rect.top) / (rect.height * 0.75)));
+        const litCount = Math.floor(p * allManifestoWords.length);
+        allManifestoWords.forEach(function (el, i) {
+          if (i <= litCount) el.classList.add('is-lit');
+          else el.classList.remove('is-lit');
+        });
+      }
+
+      // 4. Fig. 1 SVG Hairlines Draw-In on Scroll
+      const fig1Section = document.getElementById('how-it-works');
+      const leftWires = Array.from(document.querySelectorAll('.wire-left'));
+      const rightWires = Array.from(document.querySelectorAll('.wire-right'));
+
+      [...leftWires, ...rightWires].forEach(function (path) {
+        const len = path.getTotalLength();
+        path.style.strokeDasharray = len;
+        path.style.strokeDashoffset = reducedMotion ? '0' : len;
+      });
+
+      function updateFig1Wires() {
+        if (!fig1Section || reducedMotion) return;
+        const rect = fig1Section.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const p = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.7)));
+        const leftP = Math.min(1, p / 0.55);
+        const rightP = Math.min(1, Math.max(0, (p - 0.35) / 0.65));
+
+        leftWires.forEach(function (path) {
+          const len = path.getTotalLength();
+          path.style.strokeDashoffset = (len * (1 - leftP)).toFixed(1);
+        });
+        rightWires.forEach(function (path) {
+          const len = path.getTotalLength();
+          path.style.strokeDashoffset = (len * (1 - rightP)).toFixed(1);
+        });
+      }
+
+      // 5. Footer Skyline Parallax
+      const sky1 = document.getElementById('skyline-layer-1');
+      const sky2 = document.getElementById('skyline-layer-2');
+      const sky3 = document.getElementById('skyline-layer-3');
+
+      function updateSkylineParallax() {
+        if (reducedMotion || !sky1) return;
+        const scrollBottom = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+        const offset = Math.max(0, Math.min(40, scrollBottom * 0.08));
+        sky1.style.transform = 'translateY(' + (offset * 0.8).toFixed(1) + 'px)';
+        sky2.style.transform = 'translateY(' + (offset * 0.4).toFixed(1) + 'px)';
+        sky3.style.transform = 'translateY(0px)';
+      }
+
+      // 6. IntersectionObserver for Clip-Path Reveal & FAQ
+      const clipEls = document.querySelectorAll('.clip-reveal');
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        clipEls.forEach(function (el) { io.observe(el); });
+      } else {
+        clipEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // 7. Sound Toggle & Full-Screen Menu
+      const soundBtn = document.getElementById('sound-toggle');
+      soundBtn.addEventListener('click', function () {
+        const active = soundBtn.classList.toggle('eq-active');
+        soundBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const menuOverlay = document.getElementById('menu-overlay');
+      const menuOpen = document.getElementById('menu-open');
+      const menuClose = document.getElementById('menu-close');
+      const menuLinks = document.querySelectorAll('.menu-link');
+
+      function openMenu() {
+        menuOverlay.classList.remove('hidden');
+        menuOverlay.classList.add('flex');
+        menuOpen.setAttribute('aria-expanded', 'true');
+      }
+      function closeMenu() {
+        menuOverlay.classList.add('hidden');
+        menuOverlay.classList.remove('flex');
+        menuOpen.setAttribute('aria-expanded', 'false');
+      }
+      menuOpen.addEventListener('click', openMenu);
+      menuClose.addEventListener('click', closeMenu);
+      menuLinks.forEach(function (l) { l.addEventListener('click', closeMenu); });
+
+      // 8. Contact Form Inline Feedback
+      const contactForm = document.getElementById('contact-form');
+      const contactStatus = document.getElementById('contact-status');
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        contactStatus.classList.remove('hidden');
+        contactForm.reset();
+      });
+
+      // Unified scroll handler via rAF
+      let ticking = false;
+      function onScroll() {
+        if (!ticking) {
+          window.requestAnimationFrame(function () {
+            updateNavContrast();
+            updateFilmScrub();
+            updateManifesto();
+            updateFig1Wires();
+            updateSkylineParallax();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateNavContrast();
+      updateFilmScrub();
+      updateManifesto();
+      updateFig1Wires();
+    })();
+  </script>
+
+
+festo();
+      updateFig1Wires();
+    })();
+  
+
+
+</body></html>

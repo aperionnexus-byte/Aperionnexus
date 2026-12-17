@@ -1,0 +1,6 @@
+{
+  "name": "Aperion Nexus",
+  "description": "Editorial systems engineering and product design studio in New York. We design and ship bespoke software architecture, autonomous workflows, and high-craft digital products.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
