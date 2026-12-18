@@ -27,11 +27,11 @@
   --color-dark-outline: #6E6E6E;
   --color-dark-outline-variant: #2D2D30;
 
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-headline: "Instrument Serif", Georgia, serif;
-  --font-title: "Instrument Sans", system-ui, sans-serif;
-  --font-body: "Cormorant", Georgia, serif;
-  --font-label: "Cormorant", Georgia, serif;
+  --font-display: "Cormorant", Georgia, serif;
+  --font-headline: "Cormorant", Georgia, serif;
+  --font-title: "Cormorant", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "Source Code Pro", ui-monospace, monospace;
 
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
@@ -62,14 +62,14 @@ body {
 .text-display-xl {
   font-size: 96px;
   line-height: 96px;
-  letter-spacing: -2px;
-  font-weight: 400;
+  letter-spacing: -1.8px;
+  font-weight: 500;
 }
 .text-display-xl-mobile {
   font-size: 40px;
   line-height: 44px;
   letter-spacing: -0.6px;
-  font-weight: 400;
+  font-weight: 500;
 }
 .text-display-lg {
   font-size: 74px;
@@ -99,7 +99,7 @@ body {
   font-size: 32px;
   line-height: 36px;
   letter-spacing: -0.4px;
-  font-weight: 400;
+  font-weight: 500;
 }
 .text-title-lg {
   font-size: 22px;
@@ -114,40 +114,40 @@ body {
   font-weight: 500;
 }
 .text-body-lg {
-  font-size: 19px;
-  line-height: 28px;
+  font-size: 17px;
+  line-height: 26px;
   letter-spacing: 0px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .text-body-md {
-  font-size: 17px;
-  line-height: 25px;
+  font-size: 15px;
+  line-height: 23px;
   letter-spacing: 0px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .text-body-sm {
-  font-size: 15px;
-  line-height: 21px;
+  font-size: 13px;
+  line-height: 19px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
   letter-spacing: 0px;
   font-weight: 500;
 }
-.text-label-lg {
-  font-size: 15px;
-  line-height: 20px;
-  letter-spacing: 0.2px;
-  font-weight: 600;
-}
 .text-label-md {
-  font-size: 13px;
-  line-height: 17px;
-  letter-spacing: 0.6px;
-  font-weight: 600;
-}
-.text-label-sm {
   font-size: 12px;
   line-height: 16px;
-  letter-spacing: 0.7px;
-  font-weight: 600;
+  letter-spacing: 0.6px;
+  font-weight: 500;
+}
+.text-label-sm {
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.8px;
+  font-weight: 400;
 }
 
 /* Subtle editorial grid background for paper sections */

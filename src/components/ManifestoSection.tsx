@@ -166,7 +166,7 @@ export function ManifestoSection() {
 
           {/* Scrubbed Editorial Typography + Pop-In Callout Stickers */}
           <div id="manifesto-lines" className="relative w-full py-4 sm:py-6">
-            <p className="font-body font-medium text-[30px] leading-[1.22] sm:text-[40px] md:text-[50px] md:leading-[1.16] tracking-[-0.015em] text-balance">
+            <p className="font-body font-medium text-[28px] leading-[1.24] sm:text-[38px] md:text-[48px] md:leading-[1.18] tracking-[-0.025em] text-balance">
               {words.map((wordObj) => (
                 <span key={wordObj.wIdx} className="inline-block whitespace-nowrap">
                   {wordObj.chars.map((item) => (

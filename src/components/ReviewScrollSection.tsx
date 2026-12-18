@@ -173,7 +173,7 @@ export function ReviewScrollSection() {
                 key={review.id}
                 className="border-t border-dark-outline-variant pt-gutter-lg flex flex-col gap-gutter-md"
               >
-                <blockquote className="font-body font-medium text-headline-lg-mobile md:text-[2.1rem] leading-snug text-paper">
+                <blockquote className="font-display text-headline-lg-mobile md:text-[2rem] leading-snug text-paper">
                   &ldquo;{review.quote}&rdquo;
                 </blockquote>
                 <div className="flex flex-wrap items-center justify-between gap-4">
@@ -246,7 +246,7 @@ export function ReviewScrollSection() {
               }}
             >
               <article className="w-full max-w-3xl">
-                <blockquote className="font-body font-medium text-[1.75rem] sm:text-[2.3rem] md:text-[2.85rem] leading-[1.18] tracking-[-0.01em] text-paper text-pretty">
+                <blockquote className="font-display text-[1.65rem] sm:text-[2.2rem] md:text-[2.75rem] leading-[1.2] tracking-[-0.015em] text-paper text-pretty">
                   &ldquo;{review.quote}&rdquo;
                 </blockquote>
 

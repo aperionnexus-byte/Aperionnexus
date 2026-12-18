@@ -6,9 +6,9 @@ export { REEL_DURATION, REEL_SCENES } from '../utils/reelClock';
 const W = 960;
 const H = 540;
 
-const FONT_SERIF = '"Instrument Serif", Georgia, serif';
-const FONT_SANS = '"Cormorant", Georgia, serif';
-const FONT_MONO = '"Cormorant", Georgia, serif';
+const FONT_SERIF = '"Cormorant", Georgia, serif';
+const FONT_SANS = '"Instrument Sans", system-ui, sans-serif';
+const FONT_MONO = '"Source Code Pro", ui-monospace, monospace';
 
 function clamp01(v: number): number {
   return v < 0 ? 0 : v > 1 ? 1 : v;
